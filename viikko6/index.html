@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viikko 6 – Docker ja HTTPS</title>
+  <style>
+    :root {
+      --aubergine: #2c001e; --aubergine-2: #4a0d36; --orange: #e95420;
+      --paper: #fbf9fa; --card: #ffffff; --ink: #26121f; --muted: #6d5a66; --line: #e6dde2;
+      --code-bg: #1d0a16; --code-text: #f4e9ef;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #170a13; --card: #231019; --ink: #f4e9ef; --muted: #b49aa9; --line: #3b2332; --code-bg: #0e0409; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: 320px 1fr; background: var(--paper); color: var(--ink); font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.6; }
+    aside { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 28px; background: linear-gradient(170deg, var(--aubergine-2), var(--aubergine) 70%); color: #fff; }
+    aside h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.1; letter-spacing: -0.01em; }
+    aside .sub { margin: 0 0 36px; color: #e8cfdc; }
+    [role="tablist"] { display: flex; flex-direction: column; gap: 6px; }
+    [role="tab"] { text-align: left; font: inherit; color: #f0dde7; text-decoration: none; border-left: 3px solid transparent; padding: 12px 14px; border-radius: 0 6px 6px 0; }
+    [role="tab"]:hover { background: rgba(255,255,255,0.08); }
+    [role="tab"][aria-selected="true"] { background: rgba(255,255,255,0.12); color: #fff; border-left-color: var(--orange); font-weight: 600; }
+    .served { display: flex; align-items: center; gap: 10px; font: 0.85rem ui-monospace, Consolas, monospace; color: #e8cfdc; }
+    .served i { width: 9px; height: 9px; border-radius: 50%; background: #3ddc84; }
+    main { padding: 64px 7vw 80px; max-width: 1600px; }
+    main h2 { margin: 0 0 12px; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.2; }
+    section { margin-top: 40px; }
+    a { color: var(--orange); }
+    code { background: var(--code-bg); color: var(--code-text); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+    pre { background: var(--code-bg); color: var(--code-text); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+    pre code { padding: 0; background: none; }
+    img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+    .distro { padding: 30px 28px; border-radius: 14px; background: var(--orange); color: #fff; }
+    .distro strong { display: block; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
+    @media (max-width: 820px) {
+      body { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; padding: 28px 20px 12px; gap: 20px; }
+      aside .sub { margin-bottom: 16px; }
+      [role="tablist"] { flex-direction: row; overflow-x: auto; gap: 4px; }
+      [role="tab"] { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; }
+      [role="tab"][aria-selected="true"] { border-bottom-color: var(--orange); }
+      .served { display: none; }
+      main { padding: 36px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>Ville's Linux Server</h1>
+      <p class="sub">Welcome to my Website!</p>
+      <div role="tablist" aria-label="Viikot">
+        <a role="tab" href="http://195.148.21.71/" aria-selected="false">Week 1</a>
+        <a role="tab" href="http://195.148.21.71/viikko2/" aria-selected="false">Week 2</a>
+        <a role="tab" href="http://195.148.21.71/viikko3/" aria-selected="false">Week 3</a>
+        <a role="tab" href="/viikko4/" aria-selected="false">Week 4</a>
+        <a role="tab" href="http://195.148.21.71/viikko5/" aria-selected="false">Week 5</a>
+        <a role="tab" href="/viikko6/" aria-selected="true">Week 6</a>
+        <a role="tab" href="/viikko7/" aria-selected="false">Week 7</a>
+      </div>
+    </div>
+    <div class="served"><i></i>served by nginx</div>
+  </aside>
+
+  <main>
+    <div class="distro">
+      <strong>Viikko 6: Docker ja HTTPS</strong>
+      SearXNG-hakukone Docker-kontissa ja palvelimelle HTTPS sekä kaksi virtuaalista web-palvelua.
+    </div>
+
+    <section>
+      <h2>Linkit</h2>
+      <ul>
+        <li>Hakukone: <a href="/salainenhakukone/">http://128.214.254.158/salainenhakukone</a></li>
+        <li>HTTPS-sivu: <a href="https://srv100.dyn.oulu.net">https://srv100.dyn.oulu.net</a></li>
+        <li>HTTP-sivu: <a href="http://fip-128-214-254-158.kaj.poutavm.fi">http://fip-128-214-254-158.kaj.poutavm.fi</a></li>
+        <li>GitHub-repo: <a href="https://github.com/Subikoira/Linux-kurssi">github.com/Subikoira/Linux-kurssi</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tehtävä A: Docker ja SearXNG</h2>
+      <p>Asensin Dockerin komennolla <code>sudo apt install -y docker.io</code>, latasin SearXNG-imagen ja käynnistin kontin:</p>
+      <pre><code>sudo docker pull searxng/searxng:latest
+sudo docker run -d --name searxng -p 127.0.0.1:8888:8080 searxng/searxng:latest</code></pre>
+      <p>Kontin portti 8080 on julkaistu palvelimen porttiin 8888 (Docker proxy). Portti 8080 on jo viikon 4 sovelluksella, joten valitsin toisen portin. Portti 8888 kuuntelee vain osoitteessa 127.0.0.1, eli kontti ei näy suoraan internetiin.</p>
+      <p>Nginx ohjaa osoitteen <code>/salainenhakukone/</code> kontille.</p>
+      <p>Kuvakaappaus komennoista <code>docker ps</code> ja <code>docker stats</code>:</p>
+      
+      <style>
+        .zoom { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; cursor: zoom-in; }
+        .zoom img { display: block; width: 100%; border: 0; border-radius: 0; transition: transform 0.1s ease-out; }
+        .zoom:hover img { transform: scale(2.5); }
+      </style>
+      <div class="zoom" id="zoom">
+        <img src="docker.png" alt="docker ps ja docker stats, SearXNG-kontti käynnissä">
+      </div>
+      <script>
+        const z = document.getElementById('zoom');
+        const zi = z.querySelector('img');
+        z.addEventListener('mousemove', e => {
+          const r = z.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width * 100;
+          const y = (e.clientY - r.top) / r.height * 100;
+          zi.style.transformOrigin = x + '% ' + y + '%';
+        });
+      </script>
+
+    </section>
+
+    <section>
+      <h2>Tehtävä B: nimi, HTTPS ja kaksi web-palvelua</h2>
+      <ul>
+        <li>Nimi <code>srv100.dyn.oulu.net</code> päivitettiin nimipalveluun curl-komennolla (Hurricane Electric).</li>
+        <li>Ladattu wildcard-varmenne on asennettu Nginxiin, ja portti 443 on auki. Avain on vain rootin luettavissa.</li>
+        <li>Nginxissä on kaksi virtuaalista web-palvelua, joilla on eri nimi, eri kansio ja eri sisältö:
+          <ul>
+            <li><code>srv100.dyn.oulu.net</code> (HTTP ja HTTPS), kansio <code>/var/www/srv100</code></li>
+            <li><code>fip-128-214-254-158.kaj.poutavm.fi</code> (HTTP), kansio <code>/var/www/fip</code></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
